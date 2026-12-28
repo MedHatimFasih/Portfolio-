@@ -354,7 +354,7 @@ function initContactForm() {
     
     if (!contactForm || !formMessage) return;
     
-    contactForm.addEventListener('submit', function(e) {
+    contactForm.addEventListener('submit', async function(e) {
         e.preventDefault();
         
         // Récupérer les valeurs du formulaire
@@ -373,30 +373,27 @@ function initContactForm() {
             return;
         }
         
-        // Simuler l'envoi du message
+        const submitBtn = contactForm.querySelector('.submit-btn');
+        submitBtn.disabled = true;
         showFormMessage('Envoi du message en cours...', 'success');
         
-        // Simulation d'envoi réussi
-        setTimeout(() => {
-            // Dans un cas réel, vous enverriez les données à un serveur
-            // Pour l'instant, on simule juste un envoi réussi
+        // Netlify Forms reçoit le message et l'envoie par email
+        try {
+            const response = await fetch('/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams(new FormData(contactForm)).toString()
+            });
+            if (!response.ok) throw new Error(response.status);
             
-            // Récupérer l'adresse email du portfolio
-            const portfolioEmail = 'hatimfasih2005@gmail.com';
-            
-            // Créer le lien mailto
-            const subject = encodeURIComponent(`Message depuis le portfolio - ${name}`);
-            const body = encodeURIComponent(`Nom: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
-            const mailtoLink = `mailto:${portfolioEmail}?subject=${subject}&body=${body}`;
-            
-            // Ouvrir le client de messagerie par défaut
-            window.location.href = mailtoLink;
-            
-            showFormMessage('Merci ! Votre message a été envoyé. Vous allez être redirigé vers votre client de messagerie.', 'success');
-            
-            // Réinitialiser le formulaire
+            showFormMessage('Merci ! Votre message a bien été envoyé.', 'success');
             contactForm.reset();
-        }, 1000);
+        } catch (error) {
+            console.error('Envoi du formulaire impossible :', error);
+            showFormMessage("Le message n'a pas pu être envoyé. Écrivez-moi à hatimfasih2005@gmail.com.", 'error');
+        } finally {
+            submitBtn.disabled = false;
+        }
     });
 }
 
@@ -409,8 +406,9 @@ function showFormMessage(text, type) {
     formMessage.style.display = 'block';
     
     // Masquer le message après 5 secondes
+    clearTimeout(formMessage.hideTimer);
     if (type === 'success') {
-        setTimeout(() => {
+        formMessage.hideTimer = setTimeout(() => {
             formMessage.style.display = 'none';
         }, 5000);
     }

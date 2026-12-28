@@ -669,6 +669,8 @@ nav {
 }
 
 .skills-logos {
+    max-width: 820px;
+    margin-inline: auto;
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
@@ -745,19 +747,6 @@ nav {
 
 .project-card[hidden] {
     display: none;
-}
-
-.project-cover {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #5f215c, #a5549d);
-    color: #fff;
-    font-size: 5rem;
-}
-
-[data-theme="light"] .project-cover {
-    background: linear-gradient(135deg, #1f6fa5, #4aaee0);
 }
 
 .project-status {
@@ -1036,6 +1025,11 @@ nav {
     align-items: center;
     justify-content: center;
     gap: 10px;
+}
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
 }
 
 .submit-btn:hover {
