@@ -29,28 +29,29 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // Menu mobile
+function setMenuOpen(open) {
+    const menuToggle = document.getElementById('menuToggle');
+    document.getElementById('navLinks').classList.toggle('active', open);
+    menuToggle.setAttribute('aria-expanded', open);
+    menuToggle.querySelector('i').className = open ? 'fas fa-times' : 'fas fa-bars';
+}
+
 function initMobileMenu() {
     const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
+    const isOpen = () => menuToggle.getAttribute('aria-expanded') === 'true';
     
-    if (menuToggle && navLinks) {
-        menuToggle.addEventListener('click', function() {
-            navLinks.classList.toggle('active');
-            const icon = menuToggle.querySelector('i');
-            icon.classList.toggle('fa-bars');
-            icon.classList.toggle('fa-times');
-        });
-        
-        // Fermer le menu en cliquant sur un lien
-        navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-                const icon = menuToggle.querySelector('i');
-                icon.classList.add('fa-bars');
-                icon.classList.remove('fa-times');
-            });
-        });
-    }
+    menuToggle.addEventListener('click', () => setMenuOpen(!isOpen()));
+    
+    // Fermer le menu en cliquant sur un lien, ou avec Échap
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => setMenuOpen(false));
+    });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && isOpen()) {
+            setMenuOpen(false);
+            menuToggle.focus();
+        }
+    });
 }
 
 // Effet parallaxe optimisé
@@ -107,8 +108,7 @@ function updateParallax(scrollY) {
     // Animation du titre
     const heroTitle = document.querySelector('.hero-title');
     if (heroTitle) {
-        const titleSize = Math.max(32, 56 - scrollY * 0.1);
-        heroTitle.style.fontSize = `${titleSize}px`;
+        heroTitle.style.scale = Math.max(0.57, 1 - scrollY / 560);
         heroTitle.style.opacity = Math.max(0, 1 - scrollY * 0.002);
     }
     
@@ -179,7 +179,8 @@ function initThemeToggle() {
         
         // Fondu entre le jour et la nuit, si le navigateur le permet
         if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            document.startViewTransition(applyTheme);
+            // Un nouveau clic annule le fondu en cours : ce rejet est normal
+            document.startViewTransition(applyTheme).ready.catch(() => {});
         } else {
             applyTheme();
         }
@@ -272,19 +273,6 @@ function initSmoothScroll() {
             if (targetElement) {
                 e.preventDefault();
                 
-                // Fermer le menu mobile si ouvert
-                const navLinks = document.getElementById('navLinks');
-                const menuToggle = document.getElementById('menuToggle');
-                
-                if (navLinks && navLinks.classList.contains('active')) {
-                    navLinks.classList.remove('active');
-                    if (menuToggle) {
-                        const icon = menuToggle.querySelector('i');
-                        icon.classList.add('fa-bars');
-                        icon.classList.remove('fa-times');
-                    }
-                }
-                
                 // Scroll vers la section
                 const headerHeight = document.querySelector('header').offsetHeight;
                 const targetPosition = targetElement.offsetTop - headerHeight;
@@ -340,6 +328,8 @@ function initProjectFilters() {
             document.querySelectorAll('.project-card').forEach(card => {
                 card.hidden = filter !== 'all' && card.dataset.category !== filter;
             });
+            // Sur mobile la grille défile : revenir au premier projet du filtre
+            document.querySelector('.projects-grid').scrollLeft = 0;
             // 4 projets : 2 par ligne plutôt que 3 + 1
             const visible = document.querySelectorAll('.project-card:not([hidden])').length;
             document.querySelector('.projects-grid').classList.toggle('two-columns', visible === 4);
@@ -427,14 +417,6 @@ function updateFooterYear() {
         yearElement.innerHTML = `&copy; ${currentYear} Ahmed Hatim Fasih. Tous droits réservés.`;
     }
 }
-
-// Gestionnaire d'erreurs pour les images
-document.querySelectorAll('img').forEach(img => {
-    img.addEventListener('error', function() {
-        this.src = 'https://via.placeholder.com/400x300/200016/ffffff?text=Image+non+disponible';
-        this.alt = 'Image non disponible';
-    });
-});
 
 // Initialiser la navigation active au chargement
 updateActiveNav();

@@ -1,0 +1,78 @@
+/*! Font Awesome Free 6.4.0 by @fontawesome - https://fontawesome.com - License: https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT) - Copyright 2023 Fonticons, Inc. */
+/* shortcut: ne contient que les icônes utilisées. Pour en ajouter une, refaire les deux polices avec pyftsubset (fonttools). */
+@font-face {
+    font-family: "Font Awesome Free";
+    font-weight: 900;
+    font-display: block;
+    src: url("fa-solid-900.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Font Awesome Brands";
+    font-weight: 400;
+    font-display: block;
+    src: url("fa-brands-400.woff2") format("woff2");
+}
+
+.fas,
+.fab {
+    display: inline-block;
+    font: 900 1em/1 "Font Awesome Free";
+    text-rendering: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.fab {
+    font-family: "Font Awesome Brands";
+    font-weight: 400;
+}
+
+.fa-android::before { content: "\f17b"; }
+.fa-arrow-right::before { content: "\f061"; }
+.fa-arrow-up::before { content: "\f062"; }
+.fa-bars::before { content: "\f0c9"; }
+.fa-bolt::before { content: "\f0e7"; }
+.fa-brain::before { content: "\f5dc"; }
+.fa-chart-bar::before { content: "\f080"; }
+.fa-chart-line::before { content: "\f201"; }
+.fa-chart-pie::before { content: "\f200"; }
+.fa-cloud::before { content: "\f0c2"; }
+.fa-code::before { content: "\f121"; }
+.fa-css3-alt::before { content: "\f38b"; }
+.fa-database::before { content: "\f1c0"; }
+.fa-docker::before { content: "\f395"; }
+.fa-envelope::before { content: "\f0e0"; }
+.fa-exchange-alt::before { content: "\f362"; }
+.fa-external-link-alt::before { content: "\f35d"; }
+.fa-eye::before { content: "\f06e"; }
+.fa-file-download::before { content: "\f56d"; }
+.fa-flask::before { content: "\f0c3"; }
+.fa-git-alt::before { content: "\f841"; }
+.fa-github::before { content: "\f09b"; }
+.fa-globe::before { content: "\f0ac"; }
+.fa-graduation-cap::before { content: "\f19d"; }
+.fa-html5::before { content: "\f13b"; }
+.fa-java::before { content: "\f4e4"; }
+.fa-js::before { content: "\f3b8"; }
+.fa-laptop-code::before { content: "\f5fc"; }
+.fa-laravel::before { content: "\f3bd"; }
+.fa-layer-group::before { content: "\f5fd"; }
+.fa-linkedin::before { content: "\f08c"; }
+.fa-lock::before { content: "\f023"; }
+.fa-map-marker-alt::before { content: "\f3c5"; }
+.fa-microchip::before { content: "\f2db"; }
+.fa-moon::before { content: "\f186"; }
+.fa-paper-plane::before { content: "\f1d8"; }
+.fa-phone::before { content: "\f095"; }
+.fa-php::before { content: "\f457"; }
+.fa-python::before { content: "\f3e2"; }
+.fa-react::before { content: "\f41b"; }
+.fa-rocket::before { content: "\f135"; }
+.fa-server::before { content: "\f233"; }
+.fa-shield-alt::before { content: "\f3ed"; }
+.fa-sun::before { content: "\f185"; }
+.fa-times::before { content: "\f00d"; }
+.fa-users::before { content: "\f0c0"; }
+.fa-wifi::before { content: "\f1eb"; }
+.fa-window-maximize::before { content: "\f2d0"; }

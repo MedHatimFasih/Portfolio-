@@ -216,11 +216,18 @@ nav {
     color: var(--accent-color);
 }
 
+.theme-toggle,
+.menu-toggle {
+    background: none;
+    border: none;
+}
+
 .theme-toggle {
     cursor: pointer;
     font-size: 1.2rem;
     color: var(--text-light);
-    padding: 8px;
+    min-width: 44px;
+    min-height: 44px;
     border-radius: 50%;
     transition: var(--transition);
 }
@@ -232,6 +239,8 @@ nav {
 
 .menu-toggle {
     display: none;
+    min-width: 44px;
+    min-height: 44px;
     font-size: 1.5rem;
     cursor: pointer;
     color: var(--text-light);
@@ -246,6 +255,7 @@ nav {
 .hero {
     position: relative;
     height: 100vh;
+    height: 100svh; /* sans la barre d'adresse du téléphone */
     overflow: hidden;
     display: flex;
     justify-content: center;
@@ -278,7 +288,7 @@ nav {
     margin-bottom: 15px;
     text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
     line-height: 1.2;
-    transition: font-size 0.3s ease;
+    transition: scale 0.3s ease;
 }
 
 .hero-subtitle {
@@ -522,7 +532,7 @@ nav {
 }
 
 .tech-tag {
-    background: rgba(255, 102, 78, 0.2);
+    background: rgba(255, 102, 78, 0.12);
     color: var(--accent-color);
     padding: 5px 12px;
     border-radius: 15px;
@@ -926,6 +936,11 @@ nav {
     font-size: 1.2rem;
 }
 
+.contact-card p a {
+    color: inherit;
+    text-decoration: none;
+}
+
 .contact-card p {
     overflow-wrap: anywhere;
     margin-bottom: 5px;
@@ -1243,6 +1258,9 @@ nav {
         width: 100%;
         background: var(--primary-color);
         flex-direction: column;
+        max-height: calc(100vh - 74px);
+        max-height: calc(100svh - 74px);
+        overflow-y: auto;
         padding: 20px;
         transform: translateY(-10px);
         opacity: 0;
@@ -1292,16 +1310,108 @@ nav {
         padding: 60px 0;
     }
     
-    .project-card {
-        width: 100%;
-    }
-    
     .contact-grid {
         grid-template-columns: 1fr;
     }
     
+    .intro {
+        padding: 60px 0;
+    }
+    
+    /* Cartes en ligne : icône à gauche, texte à droite */
+    .about-card,
+    .education-card,
+    .cert-card,
     .contact-card {
-        min-height: 140px;
+        display: grid;
+        grid-template-columns: 45px 1fr;
+        column-gap: 18px;
+        align-items: center;
+        align-content: center;
+        min-height: 0;
+        padding: 20px;
+        text-align: left;
+    }
+    
+    .about-icon,
+    .education-icon,
+    .cert-icon,
+    .contact-icon {
+        grid-row: 1 / span 3;
+        margin: 0;
+        font-size: 2.2rem;
+        text-align: center;
+    }
+    
+    .about-card h3,
+    .contact-card h3,
+    .contact-card p {
+        margin-bottom: 5px;
+    }
+    
+    .education-institution {
+        margin: 5px 0;
+    }
+    
+    .about-content,
+    .education-grid,
+    .cert-grid,
+    .contact-grid {
+        gap: 15px;
+    }
+    
+    /* Zones assez grandes pour le doigt */
+    .nav-links {
+        gap: 4px;
+    }
+    
+    .nav-links a {
+        display: block;
+        padding: 10px 24px;
+    }
+    
+    .cert-link,
+    .download-cv,
+    .contact-card p a {
+        display: inline-block;
+        margin: 0;
+        padding: 10px 0;
+    }
+    
+    .project-link {
+        padding: 10px 20px;
+    }
+    
+    /* Projets : défilement horizontal, la carte suivante dépasse */
+    .projects-grid,
+    .projects-grid.two-columns {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 15px;
+        max-width: none;
+        margin-inline: calc(50% - 50vw);
+        padding: 10px 20px 25px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 20px;
+    }
+    
+    .project-card {
+        flex: 0 0 min(85%, 366px);
+        scroll-snap-align: start;
+    }
+}
+
+/* Écran vertical : bateau entier et plus petit, nom au-dessus */
+@media (max-width: 768px) and (orientation: portrait) {
+    .hero-content {
+        top: 43%;
+    }
+    
+    #boat {
+        object-position: 46.4%;
+        scale: 0.6;
+        transform-origin: 50% 79%;
     }
 }
 
@@ -1322,9 +1432,17 @@ nav {
         padding: 0 15px;
     }
     
+    .skills-logos {
+        gap: 10px;
+    }
+    
     .tech-logo {
-        width: 92px;
-        height: 92px;
+        width: calc((100% - 30px) / 4);
+        height: 85px;
+    }
+    
+    .tech-logo i {
+        font-size: 1.7rem;
     }
     
     .contact-form-container {

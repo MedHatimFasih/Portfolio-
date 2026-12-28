@@ -1,0 +1,8 @@
+# En-têtes de sécurité Netlify.
+# Le code sha256 est celui du petit script du <head> : s'il change, la console du navigateur donne le nouveau.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-FDEs+bcRWs31ZpccIWy5PsZZXZ3m68uWbIyf1Tuzwd8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

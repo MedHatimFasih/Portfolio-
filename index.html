@@ -18,7 +18,7 @@
         document.documentElement.dataset.theme = localStorage.getItem('theme') ||
             (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     </script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="fonts/icones.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -27,9 +27,9 @@
     <header>
         <nav>
             <h2><a href="#home" class="logo">AHF<span class="highlight">.</span></a></h2>
-            <div class="menu-toggle" id="menuToggle">
-                <i class="fas fa-bars"></i>
-            </div>
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#home" class="active">Accueil</a></li>
                 <li><a href="#about">À Propos</a></li>
@@ -39,8 +39,10 @@
                 <li><a href="#skills">Compétences</a></li>
                 <li><a href="#projects">Projets</a></li>
                 <li><a href="#contact">Contact</a></li>
-                <li class="theme-toggle">
-                    <i class="fas fa-moon" id="themeIcon"></i>
+                <li>
+                    <button type="button" class="theme-toggle" aria-label="Changer de thème">
+                        <i class="fas fa-moon" id="themeIcon" aria-hidden="true"></i>
+                    </button>
                 </li>
             </ul>
         </nav>
@@ -148,7 +150,7 @@
                 <div class="timeline-item">
                     <div class="timeline-header">
                         <div class="company-logo">
-                            <img src="image/mobi_logo.png" alt="MobiArchitects Logo" loading="lazy">
+                            <img src="image/mobi_logo.webp" alt="MobiArchitects Logo" loading="lazy">
                         </div>
                         <div class="timeline-content">
                             <h3>Data Engineer Intern</h3>
@@ -172,7 +174,7 @@
                 <div class="timeline-item">
                     <div class="timeline-header">
                         <div class="company-logo">
-                            <img src="image/onda_logo.png" alt="ONDA Logo" loading="lazy">
+                            <img src="image/onda_logo.webp" alt="ONDA Logo" loading="lazy">
                         </div>
                         <div class="timeline-content">
                             <h3>Full Stack Developer Intern</h3>
@@ -513,7 +515,7 @@
                 <!-- Racco APP -->
                 <div class="project-card" data-category="stage">
                     <div class="project-image">
-                        <img src="image/mobilecom-pjt.png" alt="Racco APP" loading="lazy">
+                        <img src="image/mobilecom-pjt.webp" alt="Racco APP" loading="lazy">
                     </div>
                     <div class="project-info">
                         <h3 class="project-title">Racco APP</h3>
@@ -538,7 +540,7 @@
                 <!-- Lease Agreement -->
                 <div class="project-card" data-category="stage">
                     <div class="project-image">
-                        <img src="image/lease.png" alt="Lease Agreement" loading="lazy">
+                        <img src="image/lease.webp" alt="Lease Agreement" loading="lazy">
                     </div>
                     <div class="project-info">
                         <h3 class="project-title">Lease Agreement</h3>
@@ -563,7 +565,7 @@
                 <!-- Stock Market Dashboard -->
                 <div class="project-card" data-category="stage">
                     <div class="project-image">
-                        <img src="image/Stock.png" alt="Stock Market Dashboard" loading="lazy">
+                        <img src="image/Stock.webp" alt="Stock Market Dashboard" loading="lazy">
                     </div>
                     <div class="project-info">
                         <h3 class="project-title">Stock Market Dashboard</h3>
@@ -588,7 +590,7 @@
                 <!-- Spotify Dashboard -->
                 <div class="project-card" data-category="stage">
                     <div class="project-image">
-                        <img src="image/spotify.png" alt="Spotify Dashboard" loading="lazy">
+                        <img src="image/spotify.webp" alt="Spotify Dashboard" loading="lazy">
                     </div>
                     <div class="project-info">
                         <h3 class="project-title">Spotify Analytics Dashboard</h3>
@@ -613,7 +615,7 @@
                 <!-- Financial Analysis -->
                 <div class="project-card" data-category="data">
                     <div class="project-image">
-                        <img src="image/pfe.jpeg" alt="Analyse Financière" loading="lazy">
+                        <img src="image/pfe.webp" alt="Analyse Financière" loading="lazy">
                     </div>
                     <div class="project-info">
                         <h3 class="project-title">Analyse et Élaboration des Données et Prévision Économique</h3>
@@ -638,7 +640,7 @@
                 <!-- Emotion Detection -->
                 <div class="project-card" data-category="data">
                     <div class="project-image">
-                        <img src="image/emotion.png" alt="Détection d'émotions" loading="lazy">
+                        <img src="image/emotion.webp" alt="Détection d'émotions" loading="lazy">
                     </div>
                     <div class="project-info">
                         <h3 class="project-title">Emotion Detection NLP</h3>
@@ -663,7 +665,7 @@
                 <!-- Gestion Cabinet Médical -->
                 <div class="project-card" data-category="software">
                     <div class="project-image">
-                     <img src="image/medic.jpeg" alt="Gestion Cabinet Médical" loading="lazy">
+                     <img src="image/medic.webp" alt="Gestion Cabinet Médical" loading="lazy">
                  </div>
                     <div class="project-info">
                         <h3 class="project-title">Gestion de Cabinet Médical</h3>
@@ -688,7 +690,7 @@
                 <!-- Simulation d'organes & visualisation médicale -->
                 <div class="project-card" data-category="software">
                     <div class="project-image">
-                        <img src="image/organ.jpg" alt="Simulation d'organes" loading="lazy">
+                        <img src="image/organ.webp" alt="Simulation d'organes" loading="lazy">
                     </div>
                     <div class="project-info">
                         <h3 class="project-title">Simulation d'Organes Médicaux</h3>
@@ -726,14 +728,14 @@
                                 <i class="fas fa-phone"></i>
                             </div>
                             <h3>Téléphone</h3>
-                            <p>+212 641 423 700</p>
+                            <p><a href="tel:+212641423700">+212 641 423 700</a></p>
                         </div>
                         <div class="contact-card">
                             <div class="contact-icon">
                                 <i class="fas fa-envelope"></i>
                             </div>
                             <h3>Email</h3>
-                            <p>hatimfasih2005@gmail.com</p>
+                            <p><a href="mailto:hatimfasih2005@gmail.com">hatimfasih2005@gmail.com</a></p>
                         </div>
                         <div class="contact-card">
                             <div class="contact-icon">
@@ -810,8 +812,8 @@
     </footer>
 
     <!-- Back to Top Button -->
-    <button class="back-to-top" id="backToTop">
-        <i class="fas fa-arrow-up"></i>
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Retour en haut">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
     </button>
 
     <script src="script.js"></script>
