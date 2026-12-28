@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initSmoothScroll();
     initDownloadCV();
     initContactForm();
+    initProjectFilters();
     
     // Mettre à jour l'année dans le footer
     updateFooterYear();
@@ -325,6 +326,21 @@ function initDownloadCV() {
             document.body.removeChild(link);
         });
     }
+}
+
+// Filtres des projets
+function initProjectFilters() {
+    const buttons = document.querySelectorAll('.filter-btn');
+    
+    buttons.forEach(button => {
+        button.addEventListener('click', () => {
+            const filter = button.dataset.filter;
+            buttons.forEach(b => b.setAttribute('aria-pressed', b === button));
+            document.querySelectorAll('.project-card').forEach(card => {
+                card.hidden = filter !== 'all' && card.dataset.category !== filter;
+            });
+        });
+    });
 }
 
 // Formulaire de contact

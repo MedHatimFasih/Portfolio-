@@ -625,6 +625,61 @@ nav {
 }
 
 /* Projects Section */
+.project-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.filter-btn {
+    background: transparent;
+    color: var(--text-light);
+    border: 1px solid var(--accent-color);
+    border-radius: 20px;
+    padding: 10px 20px;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.filter-btn:hover {
+    color: var(--accent-color);
+}
+
+.filter-btn[aria-pressed="true"] {
+    background: var(--accent-color);
+    color: var(--light-color);
+}
+
+.project-card[hidden] {
+    display: none;
+}
+
+.project-cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #5f215c, #a5549d);
+    color: #fff;
+    font-size: 5rem;
+}
+
+[data-theme="light"] .project-cover {
+    background: linear-gradient(135deg, #1f6fa5, #4aaee0);
+}
+
+.project-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
 .projects-grid {
     display: flex;
     flex-wrap: wrap;

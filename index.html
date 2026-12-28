@@ -391,10 +391,91 @@
     <section class="section dark" id="projects">
         <div class="container">
             <h2 class="section-title">Projets</h2>
+            <div class="project-filters" role="group" aria-label="Filtrer les projets">
+                <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Tous</button>
+                <button type="button" class="filter-btn" data-filter="stage" aria-pressed="false">Projets de stage</button>
+                <button type="button" class="filter-btn" data-filter="data" aria-pressed="false">Data / IA</button>
+                <button type="button" class="filter-btn" data-filter="software" aria-pressed="false">Software</button>
+            </div>
             <div class="projects-grid">
-                
+
+                <!-- SmartCam -->
+                <div class="project-card" data-category="data">
+                    <div class="project-image project-cover">
+                        <i class="fas fa-video" aria-hidden="true"></i>
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-title">SmartCam</h3>
+                        <p class="project-category">Vision par ordinateur pour cafés et restaurants</p>
+                        <p class="project-description">
+                            Plateforme qui transforme les caméras existantes en outil de pilotage : clients, état des tables, temps d'attente et écarts avec la caisse. Aucune reconnaissance faciale, aucune vidéo stockée. Projet en binôme : je développe le module caméra comptoir.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-icon"><i class="fab fa-python"></i> Python</span>
+                            <span class="tech-icon"><i class="fas fa-eye"></i> YOLO</span>
+                            <span class="tech-icon"><i class="fas fa-bolt"></i> FastAPI</span>
+                            <span class="tech-icon"><i class="fab fa-react"></i> Next.js</span>
+                            <span class="tech-icon"><i class="fab fa-docker"></i> Docker</span>
+                        </div>
+                        <div class="project-links">
+                            <span class="project-status">
+                                <i class="fas fa-lock"></i> En développement, code privé
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SmartPark -->
+                <div class="project-card" data-category="software">
+                    <div class="project-image project-cover">
+                        <i class="fas fa-parking" aria-hidden="true"></i>
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-title">SmartPark</h3>
+                        <p class="project-category">Gestion de parkings connectés</p>
+                        <p class="project-description">
+                            Application web de gestion et de supervision de parkings : réservation, accès par QR code, paiement et capteurs simulés en MQTT. Projet académique en binôme : j'ai réalisé l'authentification, la réservation, le contrôle d'accès et le tableau de bord.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-icon"><i class="fab fa-java"></i> Java 17</span>
+                            <span class="tech-icon"><i class="fas fa-server"></i> Jakarta EE</span>
+                            <span class="tech-icon"><i class="fas fa-database"></i> MySQL</span>
+                            <span class="tech-icon"><i class="fas fa-wifi"></i> MQTT</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/MedHatimFasih/Smartpark" target="_blank" class="project-link">
+                                <i class="fab fa-github"></i> Voir Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MohamiPick -->
+                <div class="project-card" data-category="software">
+                    <div class="project-image project-cover">
+                        <i class="fas fa-balance-scale" aria-hidden="true"></i>
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-title">MohamiPick</h3>
+                        <p class="project-category">Réservation de consultations avec un avocat</p>
+                        <p class="project-description">
+                            Application Android avec trois espaces (client, avocat et administrateur) : recherche d'un avocat, prise de rendez-vous, messagerie, agenda et avis. Projet réalisé en équipe.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-icon"><i class="fab fa-android"></i> Android</span>
+                            <span class="tech-icon"><i class="fab fa-java"></i> Java</span>
+                            <span class="tech-icon"><i class="fas fa-database"></i> SQLite</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/AbdelhayZaadaddi/MohamiPick" target="_blank" class="project-link">
+                                <i class="fab fa-github"></i> Voir Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Racco APP -->
-                <div class="project-card">
+                <div class="project-card" data-category="stage">
                     <div class="project-image">
                         <img src="image/mobilecom-pjt.png" alt="Racco APP" loading="lazy">
                     </div>
@@ -419,7 +500,7 @@
                 </div>
 
                 <!-- Lease Agreement -->
-                <div class="project-card">
+                <div class="project-card" data-category="stage">
                     <div class="project-image">
                         <img src="image/lease.png" alt="Lease Agreement" loading="lazy">
                     </div>
@@ -444,7 +525,7 @@
                 </div>
 
                 <!-- Stock Market Dashboard -->
-                <div class="project-card">
+                <div class="project-card" data-category="stage">
                     <div class="project-image">
                         <img src="image/Stock.png" alt="Stock Market Dashboard" loading="lazy">
                     </div>
@@ -469,7 +550,7 @@
                 </div>
 
                 <!-- Spotify Dashboard -->
-                <div class="project-card">
+                <div class="project-card" data-category="stage">
                     <div class="project-image">
                         <img src="image/spotify.png" alt="Spotify Dashboard" loading="lazy">
                     </div>
@@ -494,7 +575,7 @@
                 </div>
 
                 <!-- Financial Analysis -->
-                <div class="project-card">
+                <div class="project-card" data-category="data">
                     <div class="project-image">
                         <img src="image/pfe.jpeg" alt="Analyse Financière" loading="lazy">
                     </div>
@@ -519,7 +600,7 @@
                 </div>
 
                 <!-- Emotion Detection -->
-                <div class="project-card">
+                <div class="project-card" data-category="data">
                     <div class="project-image">
                         <img src="image/emotion.png" alt="Détection d'émotions" loading="lazy">
                     </div>
@@ -544,7 +625,7 @@
                 </div>
                   
                 <!-- Gestion Cabinet Médical -->
-                <div class="project-card">
+                <div class="project-card" data-category="software">
                     <div class="project-image">
                      <img src="image/medic.jpeg" alt="Gestion Cabinet Médical" loading="lazy">
                  </div>
@@ -569,7 +650,7 @@
                 </div>
 
                 <!-- Simulation d'organes & visualisation médicale -->
-                <div class="project-card">
+                <div class="project-card" data-category="software">
                     <div class="project-image">
                         <img src="image/organ.jpg" alt="Simulation d'organes" loading="lazy">
                     </div>
