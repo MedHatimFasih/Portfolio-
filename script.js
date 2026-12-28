@@ -255,6 +255,7 @@ function initScrollAnimations() {
     
     // Observer les éléments à animer
     document.querySelectorAll('.about-card, .project-card, .timeline-item, .skill-item, .education-card, .cert-card, .contact-card').forEach(el => {
+        el.classList.add('reveal');
         observer.observe(el);
     });
 }
@@ -339,6 +340,9 @@ function initProjectFilters() {
             document.querySelectorAll('.project-card').forEach(card => {
                 card.hidden = filter !== 'all' && card.dataset.category !== filter;
             });
+            // 4 projets : 2 par ligne plutôt que 3 + 1
+            const visible = document.querySelectorAll('.project-card:not([hidden])').length;
+            document.querySelector('.projects-grid').classList.toggle('two-columns', visible === 4);
         });
     });
 }
