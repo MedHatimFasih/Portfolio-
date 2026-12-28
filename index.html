@@ -13,6 +13,11 @@
     <meta property="og:description" content="Data Engineer & Développeur Full Stack">
     <meta property="og:type" content="website">
     
+    <!-- Avant le CSS, pour éviter un flash du mauvais thème -->
+    <script>
+        document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+            (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
@@ -43,17 +48,17 @@
 
     <!-- Hero Section -->
     <section class="hero" id="home" aria-label="Section d'accueil">
-        <img src="image/stars1.webp" alt="Étoiles de fond" id="stars" loading="lazy">
+        <img src="image/stars1.webp" alt="" id="stars" loading="lazy">
         <div class="hero-content">
             <h1 class="hero-title">Ahmed Hatim Fasih</h1>
             <div class="hero-subtitle">Data Engineer & Full Stack Developer</div>
         </div>
-        <img src="image/moon2.webp" alt="Lune" id="moon" loading="lazy">
-        <img src="image/mountains3.webp" alt="Montagnes arrière" id="mountains3" loading="lazy">
-        <img src="image/mountains4.webp" alt="Montagnes avant" id="mountains4" loading="lazy">
-        <img src="image/river5.webp" alt="Rivière" id="river" loading="lazy">
-        <img src="image/boat6.webp" alt="Bateau" id="boat" loading="lazy">
-        <img src="image/mountains7.webp" alt="Montagnes lointaines" id="mountains7" loading="lazy">
+        <img src="image/moon2.webp" alt="" id="moon" loading="lazy">
+        <img src="image/mountains3.webp" alt="" id="mountains3" loading="lazy">
+        <img src="image/mountains4.webp" alt="" id="mountains4" loading="lazy">
+        <img src="image/river5.webp" alt="" id="river" loading="lazy">
+        <img src="image/boat6.webp" alt="" id="boat" loading="lazy">
+        <img src="image/mountains7.webp" alt="" id="mountains7" loading="lazy">
     </section>
 
     <!-- Introduction -->

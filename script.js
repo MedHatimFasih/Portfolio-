@@ -162,21 +162,38 @@ function initThemeToggle() {
     
     if (!themeToggle || !themeIcon) return;
     
-    // Vérifier le thème sauvegardé ou la préférence système
-    const savedTheme = localStorage.getItem('theme') || 
-                      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    
-    document.documentElement.setAttribute('data-theme', savedTheme);
-    updateThemeIcon(savedTheme);
+    // Le thème initial est posé par le script du <head>
+    updateThemeIcon(document.documentElement.getAttribute('data-theme'));
     
     themeToggle.addEventListener('click', function() {
         const currentTheme = document.documentElement.getAttribute('data-theme');
         const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
         
-        document.documentElement.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-        updateThemeIcon(newTheme);
+        const applyTheme = () => {
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+            return heroImagesReady();
+        };
+        
+        // Fondu entre le jour et la nuit, si le navigateur le permet
+        if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.startViewTransition(applyTheme);
+        } else {
+            applyTheme();
+        }
     });
+}
+
+// Attend les images de jour (définies en CSS) pour que le fondu ne montre pas une scène vide
+function heroImagesReady() {
+    return Promise.allSettled([...document.querySelectorAll('.hero img')].map(img => {
+        const url = getComputedStyle(img).content.match(/url\("(.+?)"\)/);
+        if (!url) return img.decode();
+        const dayImage = new Image();
+        dayImage.src = url[1];
+        return dayImage.decode();
+    }));
 }
 
 function updateThemeIcon(theme) {
