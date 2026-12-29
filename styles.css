@@ -810,6 +810,15 @@ nav {
     transform: scale(1.05);
 }
 
+.project-cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #2a1245, #6b3fa0);
+    color: #fff;
+    font-size: 4.5rem;
+}
+
 .project-info {
     display: flex;
     flex-direction: column;
